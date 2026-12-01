@@ -1,0 +1,56 @@
+# ===========================================
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+# ----------------------------
+# 1. Load the dataset
+# ----------------------------
+url =
+&quot;https://raw.githubusercontent.com/selva86/datasets/master/BostonHousing.csv&quot;
+df = pd.read_csv(url)
+print(&quot;\n--- First 5 rows ---&quot;)
+print(df.head())
+print(&quot;\n--- Data Info ---&quot;)
+print(df.info())
+print(&quot;\n--- Summary Statistics ---&quot;)
+print(df.describe())
+# We will predict MEDV (Median value of owner-occupied homes)
+# using RM (average number of rooms per dwelling)
+X = df[[&#39;rm&#39;]]    # Feature must be 2D
+y = df[&#39;medv&#39;]    # Target
+# ----------------------------
+# 2. Train the Linear Regression model
+# ----------------------------
+model = LinearRegression()
+model.fit(X, y)
+print(&quot;\nIntercept (b0):&quot;, model.intercept_)
+print(&quot;Slope (b1):&quot;, model.coef_[0])
+# Predictions
+y_pred = model.predict(X)
+# Model performance
+print(&quot;\nMean Squared Error:&quot;, mean_squared_error(y, y_pred))
+print(&quot;R² Score:&quot;, r2_score(y, y_pred))
+# ----------------------------
+# 3. Visualization
+# ----------------------------
+# Regression Line Plot
+plt.figure(figsize=(8,6))
+plt.scatter(X, y, color=&#39;blue&#39;, alpha=0.6, label=&#39;Actual&#39;)
+plt.plot(X, y_pred, color=&#39;red&#39;, linewidth=2, label=&#39;Regression line&#39;)
+plt.xlabel(&quot;Average number of rooms per dwelling (RM)&quot;)
+
+plt.ylabel(&quot;Median home value (MEDV)&quot;)
+plt.title(&quot;Simple Linear Regression: RM vs MEDV&quot;)
+plt.legend()
+plt.show()
+# Residuals Plot
+residuals = y - y_pred
+plt.figure(figsize=(8,6))
+plt.scatter(y_pred, residuals, color=&#39;purple&#39;, alpha=0.6)
+plt.axhline(y=0, color=&#39;black&#39;, linestyle=&#39;--&#39;)
+plt.xlabel(&quot;Predicted MEDV&quot;)
+plt.ylabel(&quot;Residuals (Actual - Predicted)&quot;)
+plt.title(&quot;Residuals Plot&quot;)
+plt.show()
