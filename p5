@@ -1,0 +1,134 @@
+Decision Trees [ Titanic Dataset ]
+# Decision Tree Classifier using Titanic Dataset
+# Step 1: Import required libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree, export_text
+from sklearn.metrics import accuracy_score, classification_report
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Step 2: Load the Titanic dataset from CSV file
+# Make sure titanic.csv is in the same folder as this Python file
+titanic = pd.read_csv(&quot;titanic.csv&quot;)
+print(&quot;Dataset Loaded Successfully ✅&quot;)
+print(&quot;\nFirst 5 rows of data:\n&quot;)
+print(titanic.head())
+
+# Step 3: Select features and target variable
+features = [&#39;Pclass&#39;, &#39;Sex&#39;, &#39;Age&#39;, &#39;Fare&#39;, &#39;Embarked&#39;]
+target = &#39;Survived&#39;
+data = titanic[features + [target]].copy()
+
+# Step 4: Handle missing values
+data[&#39;Age&#39;] = data[&#39;Age&#39;].fillna(data[&#39;Age&#39;].median())
+data[&#39;Embarked&#39;] = data[&#39;Embarked&#39;].fillna(data[&#39;Embarked&#39;].mode()[0])
+
+# Step 5: Encode categorical variables
+data[&#39;Sex&#39;] = data[&#39;Sex&#39;].map({
+&#39;male&#39;: 0,
+&#39;female&#39;: 1
+})
+
+data = pd.get_dummies(
+data,
+columns=[&#39;Embarked&#39;],
+drop_first=True
+)
+
+# Step 6: Split data into features (X) and target (y)
+X = data.drop(columns=[target])
+y = data[target]
+
+# Step 7: Split into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+X,
+y,
+test_size=0.3,
+random_state=42
+)
+
+# Step 8: Train the Decision Tree model
+model = DecisionTreeClassifier(
+criterion=&#39;entropy&#39;,
+max_depth=4,
+random_state=42
+)
+model.fit(X_train, y_train)
+
+# Step 9: Make predictions
+y_pred = model.predict(X_test)
+
+# Step 10: Evaluate performance
+print(&quot;\nDecision Tree Accuracy:&quot;,
+accuracy_score(y_test, y_pred))
+
+print(&quot;\nClassification Report:\n&quot;)
+print(classification_report( y_test, y_pred, target_names=[&#39;Not Survived&#39;, &#39;Survived&#39;] ))
+
+# Step 11: Visualize the Decision Tree
+plt.figure(figsize=(16, 10))
+plot_tree(
+model,
+feature_names=X.columns,
+class_names=[&#39;Not Survived&#39;, &#39;Survived&#39;],
+filled=True,
+rounded=True,
+fontsize=10
+)
+plt.title(&quot;Decision Tree - Titanic Survival Prediction&quot;)
+plt.show()
+
+# Step 12: Display decision rules
+print(&quot;\nDecision Rules:\n&quot;)
+rules = export_text(
+model,
+feature_names=list(X.columns)
+)
+print(rules)
+
+Decision Tree [ Iris Dataset ]
+# Decision Tree Classifier using Iris Dataset
+# Step 1: Import required libraries
+import pandas as pd
+from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier, plot_tree, export_text
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+import matplotlib.pyplot as plt
+
+# Step 2: Load the dataset
+iris = load_iris()
+X = pd.DataFrame(iris.data, columns=iris.feature_names)
+y = pd.Series(iris.target, name=&#39;target&#39;)
+
+# Step 3: Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# Step 4: Initialize and train the Decision Tree model
+model = DecisionTreeClassifier(criterion=&#39;entropy&#39;, max_depth=3, random_state=42)
+model.fit(X_train, y_train)
+
+# Step 5: Make predictions
+y_pred = model.predict(X_test)
+
+# Step 6: Evaluate model performance
+print(&quot;Decision Tree Classifier Accuracy:&quot;, accuracy_score(y_test, y_pred))
+print(&quot;\nClassification Report:\n&quot;, classification_report(y_test, y_pred,
+target_names=iris.target_names))
+
+# Step 7: Visualize the Decision Tree
+plt.figure(figsize=(12, 8))
+plot_tree(model,
+feature_names=iris.feature_names,
+class_names=iris.target_names,
+filled=True,
+rounded=True,
+fontsize=10)
+plt.title(&quot;Decision Tree Visualization - Iris Dataset&quot;)
+plt.show()
+
+# Step 8: Display Decision Rules (Text Format)
+print(&quot;\nDecision Rules:\n&quot;)
+rules = export_text(model, feature_names=iris.feature_names)
+print(rules)
