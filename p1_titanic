@@ -1,0 +1,112 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+# Load Titanic dataset from local CSV file
+df = pd.read_csv(&quot;titanic.csv&quot;)
+# -----------------------------------
+# 1. Display first 5 rows
+# -----------------------------------
+print(&quot;First 5 rows:&quot;)
+print(df.head())
+# -----------------------------------
+# 2. Basic information
+# -----------------------------------
+print(&quot;\nDataset Shape:&quot;)
+print(df.shape)
+print(&quot;\nColumn Names:&quot;)
+print(df.columns)
+print(&quot;\nData Types:&quot;)
+print(df.dtypes)
+# -----------------------------------
+# 3. Check missing values
+# -----------------------------------
+print(&quot;\nMissing Values:&quot;)
+print(df.isnull().sum())
+# -----------------------------------
+# 4. Summary statistics
+# -----------------------------------
+print(&quot;\nSummary Statistics:&quot;)
+print(df.describe())
+# -----------------------------------
+# 5. Histogram
+# -----------------------------------
+plt.figure(figsize=(8, 5))
+plt.hist(df[&quot;Age&quot;].dropna(), bins=20, edgecolor=&quot;black&quot;)
+plt.title(&quot;Distribution of Passenger Age&quot;)
+plt.xlabel(&quot;Age&quot;)
+plt.ylabel(&quot;Number of Passengers&quot;)
+plt.show()
+# -----------------------------------
+# 6. Fare Histogram
+# -----------------------------------
+plt.figure(figsize=(8, 5))
+
+plt.hist(df[&quot;Fare&quot;].dropna(), bins=20, edgecolor=&quot;black&quot;)
+plt.title(&quot;Distribution of Fare&quot;)
+plt.xlabel(&quot;Fare&quot;)
+plt.ylabel(&quot;Number of Passengers&quot;)
+plt.show()
+# -----------------------------------
+# 7. Scatter Plot
+# -----------------------------------
+plt.figure(figsize=(8, 5))
+plt.scatter(df[&quot;Age&quot;], df[&quot;Fare&quot;], alpha=0.5)
+plt.title(&quot;Age vs Fare&quot;)
+plt.xlabel(&quot;Age&quot;)
+plt.ylabel(&quot;Fare&quot;)
+plt.show()
+# -----------------------------------
+# 8. Box Plot - Age
+# -----------------------------------
+plt.figure(figsize=(8, 5))
+plt.boxplot(df[&quot;Age&quot;].dropna())
+plt.title(&quot;Box Plot of Age&quot;)
+plt.ylabel(&quot;Age&quot;)
+plt.show()
+# -----------------------------------
+# 9. Box Plot - Fare
+# -----------------------------------
+plt.figure(figsize=(8, 5))
+plt.boxplot(df[&quot;Fare&quot;].dropna())
+plt.title(&quot;Box Plot of Fare&quot;)
+plt.ylabel(&quot;Fare&quot;)
+plt.show()
+# -----------------------------------
+# 10. Survival Count
+# -----------------------------------
+survival_counts = df[&quot;Survived&quot;].value_counts()
+plt.figure(figsize=(7, 5))
+plt.bar([&quot;Not Survived&quot;, &quot;Survived&quot;], survival_counts)
+plt.title(&quot;Titanic Survival Count&quot;)
+plt.xlabel(&quot;Survival Status&quot;)
+plt.ylabel(&quot;Number of Passengers&quot;)
+plt.show()
+# -----------------------------------
+# 11. Survival by Gender
+# -----------------------------------
+gender_survival = pd.crosstab(df[&quot;Sex&quot;], df[&quot;Survived&quot;])
+
+gender_survival.plot(
+kind=&quot;bar&quot;,
+figsize=(8, 5)
+)
+plt.title(&quot;Survival by Gender&quot;)
+plt.xlabel(&quot;Gender&quot;)
+plt.ylabel(&quot;Number of Passengers&quot;)
+plt.xticks(rotation=0)
+plt.legend([&quot;Not Survived&quot;, &quot;Survived&quot;])
+plt.show()
+# -----------------------------------
+# 12. Survival by Passenger Class
+# -----------------------------------
+class_survival = pd.crosstab(df[&quot;Pclass&quot;], df[&quot;Survived&quot;])
+class_survival.plot(
+kind=&quot;bar&quot;,
+figsize=(8, 5)
+)
+plt.title(&quot;Survival by Passenger Class&quot;)
+plt.xlabel(&quot;Passenger Class&quot;)
+plt.ylabel(&quot;Number of Passengers&quot;)
+plt.xticks(rotation=0)
+plt.legend([&quot;Not Survived&quot;, &quot;Survived&quot;])
+plt.show()
